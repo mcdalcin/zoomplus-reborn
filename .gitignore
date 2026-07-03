@@ -7,3 +7,19 @@ build/
 
 # Original 1999-2005 GipsySoft binaries (not redistributable)
 original/
+
+
+# Icon generation intermediates (zoomplus.ico is the shipped artifact)
+assets/icon_*.png
+
+# Editor / IDE
+.vscode/
+.idea/
+.cache/
+compile_commands.json
+CMakeUserPresets.json
+
+# OS droppings
+Thumbs.db
+Desktop.ini
+.DS_Store
