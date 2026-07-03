@@ -1,0 +1,194 @@
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+
+/////////////////////////////////////////////////////////////////////////////
+// Manifest (Common Controls v6, Per-Monitor-V2 DPI)
+1 RT_MANIFEST "app.manifest"
+
+/////////////////////////////////////////////////////////////////////////////
+// Icon
+IDI_APPICON ICON "../assets/zoomplus.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+// Version
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 2,0,0,0
+ PRODUCTVERSION 2,0,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS VOS__WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "ZoomPlus Reborn Project"
+            VALUE "FileDescription", "ZoomPlus Reborn - Screen Magnification Utility"
+            VALUE "FileVersion", "2.0.0.0"
+            VALUE "InternalName", "ZoomPlus"
+            VALUE "LegalCopyright", "Modern recreation; original (c) 1999-2005 Russ Freeman / GipsySoft"
+            VALUE "OriginalFilename", "ZoomPlus.exe"
+            VALUE "ProductName", "ZoomPlus Reborn"
+            VALUE "ProductVersion", "2.0.0.0"
+            VALUE "Comments", "Faithful modern reimplementation of GipsySoft ZoomPlus 1.8"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Main context menu
+IDR_MENU_MAIN MENU
+BEGIN
+    POPUP "Context"
+    BEGIN
+        MENUITEM "Zoom &In\tScroll Up",            IDM_ZOOM_IN
+        MENUITEM "Zoom &Out\tScroll Down",         IDM_ZOOM_OUT
+        POPUP "Zoom Le&vel"
+        BEGIN
+            MENUITEM "&2x",                        IDM_ZOOM_2X
+            MENUITEM "&4x",                        IDM_ZOOM_4X
+            MENUITEM "&8x",                        IDM_ZOOM_8X
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "&Follow Mouse\tCtrl+M",          IDM_FOLLOW_MOUSE
+        MENUITEM "&Always on Top\tCtrl+T",         IDM_ALWAYS_ON_TOP
+        MENUITEM "Free&ze\tF5",                    IDM_FREEZE
+        MENUITEM "&Transparent\tCtrl+Shift+T",     IDM_TRANSPARENT
+        MENUITEM "Hi&ghlight Source\tCtrl+H",      IDM_HIGHLIGHT
+        MENUITEM SEPARATOR
+        MENUITEM "&Grid\tCtrl+G",                  IDM_GRID
+        MENUITEM "Grid &Colour...",                IDM_GRID_COLOR
+        MENUITEM "&Smooth Scaling",                IDM_SMOOTH
+        MENUITEM SEPARATOR
+        POPUP "Colo&ur Format"
+        BEGIN
+            MENUITEM "&RGB",                       IDM_COLOR_RGB
+            MENUITEM "&Hex",                       IDM_COLOR_HEX
+            MENUITEM "H&SL",                       IDM_COLOR_HSL
+        END
+        POPUP "Coor&dinates"
+        BEGIN
+            MENUITEM "&Screen",                    IDM_COORD_SCREEN
+            MENUITEM "&Window",                    IDM_COORD_WINDOW
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "&Copy Zoomed\tCtrl+C",           IDM_COPY_ZOOMED
+        MENUITEM "Copy Scr&een\tCtrl+Shift+C",     IDM_COPY_SCREEN
+        MENUITEM "Copy Colou&r",                   IDM_COPY_COLOR
+        MENUITEM "Sa&ve Image...\tCtrl+S",         IDM_SAVE
+        MENUITEM SEPARATOR
+        MENUITEM "Tool&bar",                       IDM_TOOLBAR
+        MENUITEM "Status &Bar",                    IDM_STATUSBAR
+        MENUITEM SEPARATOR
+        MENUITEM "&Options...\tCtrl+O",            IDM_OPTIONS
+        MENUITEM "Abou&t\tCtrl+A",                 IDM_ABOUT
+        MENUITEM "GipsySoft &Homepage",            IDM_HOMEPAGE
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit",                          IDM_EXIT
+    END
+END
+
+IDR_MENU_SELECTION MENU
+BEGIN
+    POPUP "Selection"
+    BEGIN
+        MENUITEM "Copy &Original Size",            IDM_SEL_COPY_ORIG
+        MENUITEM "Copy &Zoomed Size",              IDM_SEL_COPY_ZOOM
+        MENUITEM SEPARATOR
+        MENUITEM "&Save Selection...",             IDM_SEL_SAVE
+        MENUITEM SEPARATOR
+        MENUITEM "&Cancel",                        IDM_SEL_CANCEL
+    END
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Accelerators
+IDR_ACCEL ACCELERATORS
+BEGIN
+    "A",           IDM_ABOUT,        VIRTKEY, CONTROL
+    "C",           IDM_COPY_ZOOMED,  VIRTKEY, CONTROL
+    "C",           IDM_COPY_SCREEN,  VIRTKEY, CONTROL, SHIFT
+    "G",           IDM_GRID,         VIRTKEY, CONTROL
+    "H",           IDM_HIGHLIGHT,    VIRTKEY, CONTROL
+    "M",           IDM_FOLLOW_MOUSE, VIRTKEY, CONTROL
+    "O",           IDM_OPTIONS,      VIRTKEY, CONTROL
+    "S",           IDM_SAVE,         VIRTKEY, CONTROL
+    "T",           IDM_ALWAYS_ON_TOP,VIRTKEY, CONTROL
+    "T",           IDM_TRANSPARENT,  VIRTKEY, CONTROL, SHIFT
+    VK_ADD,        IDM_ZOOM_IN,      VIRTKEY
+    VK_OEM_PLUS,   IDM_ZOOM_IN,      VIRTKEY
+    VK_SUBTRACT,   IDM_ZOOM_OUT,     VIRTKEY
+    VK_OEM_MINUS,  IDM_ZOOM_OUT,     VIRTKEY
+    VK_F5,         IDM_FREEZE,       VIRTKEY
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Options dialog
+IDD_OPTIONS DIALOGEX 0, 0, 320, 198
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "ZoomPlus Options"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    GROUPBOX        "Colour readout", -1, 8, 6, 150, 52
+    AUTORADIOBUTTON "&RGB   255, 128, 0",       IDC_RGB, 16, 20, 136, 10, WS_GROUP | WS_TABSTOP
+    AUTORADIOBUTTON "&Hex   #FF8000",           IDC_HEX, 16, 32, 136, 10
+    AUTORADIOBUTTON "H&SL   30, 100%, 50%",     IDC_HSL, 16, 44, 136, 10
+
+    GROUPBOX        "Grid", -1, 8, 62, 150, 52
+    LTEXT           "Line every (px):", -1, 16, 78, 66, 10
+    EDITTEXT        IDC_GRID_SIZE, 92, 76, 34, 12, ES_NUMBER | WS_GROUP
+    CONTROL         "", IDC_GRID_SIZE_SPIN, "msctls_updown32",
+                    UDS_AUTOBUDDY | UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_ARROWKEYS, 0,0,0,0
+    PUSHBUTTON      "Grid &colour...", IDC_GRID_COLOR, 16, 94, 80, 14
+
+    GROUPBOX        "Performance", -1, 8, 118, 150, 46
+    LTEXT           "Refresh (fps):", -1, 16, 134, 66, 10
+    EDITTEXT        IDC_REFRESH, 92, 132, 34, 12, ES_NUMBER | WS_GROUP
+    CONTROL         "", IDC_REFRESH_SPIN, "msctls_updown32",
+                    UDS_AUTOBUDDY | UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_ARROWKEYS, 0,0,0,0
+    AUTOCHECKBOX    "&Smooth scaling (blur pixels)", IDC_SMOOTH, 16, 148, 134, 10
+
+    GROUPBOX        "Behaviour", -1, 164, 6, 148, 86
+    AUTOCHECKBOX    "Coordinates relative to &window", IDC_COORD_WINDOW, 172, 20, 134, 10, WS_GROUP | WS_TABSTOP
+    AUTOCHECKBOX    "Show mouse &cursor in view",      IDC_SHOW_CURSOR, 172, 32, 134, 10
+    AUTOCHECKBOX    "Allow only one &instance",        IDC_SINGLE_INSTANCE, 172, 44, 134, 10
+    AUTOCHECKBOX    "Use window &transparency",        IDC_TRANSPARENT, 172, 56, 134, 10
+    LTEXT           "Opacity:", -1, 180, 71, 40, 10
+    EDITTEXT        IDC_TRANSP_ALPHA, 220, 69, 34, 12, ES_NUMBER
+    CONTROL         "", IDC_TRANSP_ALPHA_SPIN, "msctls_updown32",
+                    UDS_AUTOBUDDY | UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_ARROWKEYS, 0,0,0,0
+
+    GROUPBOX        "Global hot-keys", -1, 164, 98, 148, 66
+    LTEXT           "Copy colour:", -1, 172, 115, 56, 10
+    CONTROL         "", IDC_HOTKEY_COLOR, "msctls_hotkey32", WS_CHILD | WS_VISIBLE | WS_TABSTOP | WS_GROUP, 232, 113, 72, 12
+    LTEXT           "Copy image:", -1, 172, 133, 56, 10
+    CONTROL         "", IDC_HOTKEY_BITMAP, "msctls_hotkey32", WS_CHILD | WS_VISIBLE | WS_TABSTOP, 232, 131, 72, 12
+    LTEXT           "Work even when Zoom+ is not focused.", -1, 172, 149, 140, 10
+
+    DEFPUSHBUTTON   "OK", IDOK, 200, 176, 52, 15
+    PUSHBUTTON      "Cancel", IDCANCEL, 260, 176, 52, 15
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// About dialog
+IDD_ABOUT DIALOGEX 0, 0, 268, 156
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About ZoomPlus Reborn"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    CONTROL         "", IDC_ABOUT_ICON, "Static", SS_ICON | SS_REALSIZECONTROL | WS_CHILD | WS_VISIBLE, 16, 16, 32, 32
+    LTEXT           "ZoomPlus Reborn", IDC_ABOUT_TITLE, 58, 14, 200, 12
+    LTEXT           "Version 2.0  -  Screen Magnification Utility", IDC_ABOUT_VERSION, 58, 28, 200, 10
+    LTEXT           "A modern recreation of GipsySoft ZoomPlus 1.8.", -1, 58, 46, 200, 10
+    LTEXT           "Original (c) 1999-2005 Russ Freeman / GipsySoft.", IDC_ABOUT_ORIGINAL, 58, 58, 200, 10
+    CONTROL         "<a href=""https://www.gipsysoft.com"">www.gipsysoft.com</a>", IDC_ABOUT_LINK, "SysLink", WS_TABSTOP, 58, 72, 200, 10
+    LTEXT           "Rebuilt in modern C++/Win32: per-monitor DPI awareness, dark mode, PNG export, mouse-wheel zoom, freeze and more.", IDC_ABOUT_MODERN, 16, 96, 236, 28
+    DEFPUSHBUTTON   "OK", IDOK, 106, 132, 56, 15
+END

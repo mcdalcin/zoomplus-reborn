@@ -1,0 +1,9 @@
+# Build output
+build/
+
+# Agent/tooling state
+.omo/
+.codegraph
+
+# Original 1999-2005 GipsySoft binaries (not redistributable)
+original/
